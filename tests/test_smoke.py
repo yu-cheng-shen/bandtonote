@@ -21,3 +21,14 @@ def test_pipeline(tmp_path=None):
 if __name__ == "__main__":
     test_pipeline()
     print("smoke test passed")
+
+
+def test_config():
+    from bandtonote import MappingConfig, map_window
+    powers = {"theta": 0.4, "alpha": 0.3, "beta": 0.3}
+    notes_a, tempo_a = map_window(powers, 0.0)
+    notes_b, tempo_b = map_window(
+        powers, 0.0, MappingConfig(scale="minor_pentatonic",
+                                   tempo_min=50, tempo_max=70))
+    assert tempo_b < tempo_a
+    assert notes_a[0].pitch != notes_b[0].pitch or len(notes_a) == len(notes_b)
