@@ -1,0 +1,19 @@
+{
+  "source": "PhysioNet EEGMMIDB S001R01, channel Pz, first 30 s",
+  "fs_hz": 160.0,
+  "mean_relative_power": {
+    "theta": 0.346,
+    "alpha": 0.271,
+    "beta": 0.315
+  },
+  "n_notes": 53,
+  "pitch_range_midi": [
+    62,
+    74
+  ],
+  "tempo_range_bpm": [
+    71.9,
+    87.5
+  ],
+  "latency_ms_mean": 0.262
+}
