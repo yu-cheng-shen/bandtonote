@@ -44,3 +44,21 @@ If you use BandToNote, please cite the SoftwareX article
 ## License
 
 MIT. See `LICENSE.txt`.
+
+## Configuration
+
+Mapping parameters are configurable through `MappingConfig`
+(scale: major/minor pentatonic or major; base pitch; tempo and
+velocity ranges; beta thresholds; window and hop lengths).
+`generate(signal, fs, config)` accepts any 1-D signal array.
+
+## Two-regime comparison
+
+```bash
+python examples/compare_regimes.py
+```
+
+Mixed-band regime (input mean 90): 47 notes, mean pitch 70.4,
+mean tempo 83.0 bpm. Alpha-dominant regime (input mean 180):
+29 notes, mean pitch 60.1, mean tempo 62.6 bpm. The mapping
+responds to band composition in the intended direction.
