@@ -1,0 +1,81 @@
+{
+  "alpha_sweep": [
+    {
+      "alpha_amplitude": 0.2,
+      "theta": 0.776,
+      "alpha": 0.03,
+      "beta": 0.193,
+      "tempo_bpm": 89.1,
+      "velocity": 108
+    },
+    {
+      "alpha_amplitude": 0.5,
+      "theta": 0.67,
+      "alpha": 0.163,
+      "beta": 0.167,
+      "tempo_bpm": 85.1,
+      "velocity": 101
+    },
+    {
+      "alpha_amplitude": 1.0,
+      "theta": 0.449,
+      "alpha": 0.439,
+      "beta": 0.112,
+      "tempo_bpm": 76.8,
+      "velocity": 88
+    },
+    {
+      "alpha_amplitude": 2.0,
+      "theta": 0.193,
+      "alpha": 0.758,
+      "beta": 0.048,
+      "tempo_bpm": 67.2,
+      "velocity": 72
+    },
+    {
+      "alpha_amplitude": 4.0,
+      "theta": 0.059,
+      "alpha": 0.926,
+      "beta": 0.015,
+      "tempo_bpm": 62.2,
+      "velocity": 63
+    }
+  ],
+  "theta_sweep": [
+    {
+      "theta_amplitude": 0.2,
+      "theta": 0.034,
+      "alpha": 0.77,
+      "beta": 0.196,
+      "pitch_midi": 60
+    },
+    {
+      "theta_amplitude": 0.5,
+      "theta": 0.172,
+      "alpha": 0.66,
+      "beta": 0.168,
+      "pitch_midi": 64
+    },
+    {
+      "theta_amplitude": 1.0,
+      "theta": 0.449,
+      "alpha": 0.439,
+      "beta": 0.112,
+      "pitch_midi": 69
+    },
+    {
+      "theta_amplitude": 2.0,
+      "theta": 0.763,
+      "alpha": 0.189,
+      "beta": 0.048,
+      "pitch_midi": 79
+    },
+    {
+      "theta_amplitude": 4.0,
+      "theta": 0.928,
+      "alpha": 0.058,
+      "beta": 0.015,
+      "pitch_midi": 81
+    }
+  ]
+}

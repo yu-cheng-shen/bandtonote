@@ -1,0 +1,40 @@
+{
+  "A: mixed bands (input mean 90)": {
+    "mean_relative_power": {
+      "theta": 0.427,
+      "alpha": 0.233,
+      "beta": 0.267
+    },
+    "n_notes": 47,
+    "pitch_range_midi": [
+      64,
+      76
+    ],
+    "mean_pitch_midi": 70.4,
+    "tempo_range_bpm": [
+      77.6,
+      86.6
+    ],
+    "mean_tempo_bpm": 83.0,
+    "latency_ms_mean": 0.27
+  },
+  "B: alpha-dominant (input mean 180)": {
+    "mean_relative_power": {
+      "theta": 0.019,
+      "alpha": 0.913,
+      "beta": 0.046
+    },
+    "n_notes": 29,
+    "pitch_range_midi": [
+      60,
+      62
+    ],
+    "mean_pitch_midi": 60.1,
+    "tempo_range_bpm": [
+      61.1,
+      67.1
+    ],
+    "mean_tempo_bpm": 62.6,
+    "latency_ms_mean": 0.26
+  }
+}
