@@ -10,7 +10,8 @@ simulated; the output is a standard MIDI file.
 ## Install
 
 ```bash
-pip install numpy scipy matplotlib
+pip install -e .        # package only (numpy, scipy)
+pip install -e ".[examples,test]"   # plus matplotlib and pytest
 ```
 
 ## Run the illustrative example
@@ -33,7 +34,7 @@ This writes `output/demo.mid`, `output/fig_demo.png` and
 ## Test
 
 ```bash
-python tests/test_smoke.py
+pytest tests/ -q        # or: python tests/test_smoke.py
 ```
 
 ## Citation
@@ -72,3 +73,17 @@ channel Pz, first 30 s; Open Data Commons Attribution License). Download
 https://physionet.org/files/eegmmidb/1.0.0/S001/S001R01.edf and run
 `python examples/eeg_demo.py S001R01.edf`. This is a feasibility
 demonstration only; no statistical or clinical claim is made.
+
+
+## Customising the mapping
+
+```python
+from bandtonote import MappingConfig, generate
+
+config = MappingConfig(scale="minor_pentatonic", base_pitch=57,
+                       tempo_min=50, tempo_max=100,
+                       beta_thresholds=(0.2, 0.4))
+notes, records, latencies = generate(signal, fs=250, config=config)
+```
+
+Scales provided: `major_pentatonic` (default), `minor_pentatonic`, `major`.
