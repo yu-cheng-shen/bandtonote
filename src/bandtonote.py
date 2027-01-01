@@ -20,6 +20,25 @@ C = 135.0
 C1, C2, C3, C4 = C, 0.8 * C, 0.25 * C, 0.25 * C
 V0, E0, R = 6.0, 2.5, 0.56
 PENTATONIC = [0, 2, 4, 7, 9]  # major pentatonic semitone offsets
+SCALES = {
+    "major_pentatonic": [0, 2, 4, 7, 9],
+    "minor_pentatonic": [0, 3, 5, 7, 10],
+    "major": [0, 2, 4, 5, 7, 9, 11],
+}
+
+
+@dataclass
+class MappingConfig:
+    """User-configurable mapping parameters (defaults = published example)."""
+    scale: str = "major_pentatonic"
+    base_pitch: int = 60
+    tempo_min: float = 60.0
+    tempo_max: float = 90.0
+    velocity_min: int = 40
+    velocity_max: int = 110
+    beta_thresholds: tuple = (0.25, 0.45)
+    window: float = 2.0
+    hop: float = 1.0
 BANDS = {"theta": (4.0, 8.0), "alpha": (8.0, 13.0), "beta": (13.0, 30.0)}
 
 
@@ -73,36 +92,43 @@ class Note:
     velocity: int     # 1-127
 
 
-def map_window(powers, start, base_pitch=60):
+def map_window(powers, start, config=None):
     """Map one window of relative band powers to pentatonic notes.
 
     alpha -> tempo/velocity (higher alpha, slower and softer)
     theta -> melodic degree (higher theta, higher degree)
     beta  -> rhythmic subdivision (higher beta, more notes)
     """
+    cfg = config or MappingConfig()
+    scale = SCALES[cfg.scale]
     alpha, theta, beta = powers["alpha"], powers["theta"], powers["beta"]
-    tempo = 90.0 - 30.0 * min(alpha, 1.0)          # 60-90 bpm
+    tempo = cfg.tempo_max - (cfg.tempo_max - cfg.tempo_min) * min(alpha, 1.0)
     beat = 60.0 / tempo
-    velocity = int(np.clip(100 - 50 * alpha, 40, 110))
-    degree = int(np.clip(round(theta * 10), 0, 9))  # two pentatonic octaves
-    n_notes = 1 + int(beta > 0.25) + int(beta > 0.45)
+    velocity = int(np.clip(cfg.velocity_max - 50 * alpha,
+                           cfg.velocity_min, cfg.velocity_max))
+    max_degree = 2 * len(scale) - 1
+    degree = int(np.clip(round(theta * (max_degree + 1)), 0, max_degree))
+    n_notes = 1 + sum(beta > th for th in cfg.beta_thresholds)
     notes = []
     for i in range(n_notes):
-        d = int(np.clip(degree + (i % 2), 0, 9))
-        pitch = base_pitch + PENTATONIC[d % 5] + 12 * (d // 5)
+        d = int(np.clip(degree + (i % 2), 0, max_degree))
+        pitch = cfg.base_pitch + scale[d % len(scale)] + 12 * (d // len(scale))
         notes.append(Note(start + i * beat / n_notes, beat / n_notes * 0.9,
                           pitch, velocity))
     return notes, tempo
 
 
-def generate(signal, fs=250, window=2.0, hop=1.0):
-    """Full pipeline. Returns (notes, per-window records, latency_ms list)."""
+def generate(signal, fs=250, config=None):
+    """Full pipeline for any 1-D signal array (simulated or recorded).
+
+    Returns (notes, per-window records, latency_ms list)."""
+    cfg = config or MappingConfig()
     notes, records, latencies = [], [], []
-    win, step = int(window * fs), int(hop * fs)
+    win, step = int(cfg.window * fs), int(cfg.hop * fs)
     for s in range(0, len(signal) - win + 1, step):
         t0 = time.perf_counter()
         powers = band_powers(signal[s:s + win], fs)
-        win_notes, tempo = map_window(powers, s / fs)
+        win_notes, tempo = map_window(powers, s / fs, cfg)
         latencies.append((time.perf_counter() - t0) * 1000.0)
         notes.extend(win_notes)
         records.append({"start_s": s / fs, **powers, "tempo_bpm": tempo,
