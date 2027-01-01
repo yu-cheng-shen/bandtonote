@@ -62,3 +62,13 @@ Mixed-band regime (input mean 90): 47 notes, mean pitch 70.4,
 mean tempo 83.0 bpm. Alpha-dominant regime (input mean 180):
 29 notes, mean pitch 60.1, mean tempo 62.6 bpm. The mapping
 responds to band composition in the intended direction.
+
+## Public EEG demonstration
+
+`examples/eeg_demo.py` runs the same pipeline on a recorded segment from
+the PhysioNet EEG Motor Movement/Imagery Database (subject S001, run R01,
+channel Pz, first 30 s; Open Data Commons Attribution License). Download
+`S001R01.edf` from
+https://physionet.org/files/eegmmidb/1.0.0/S001/S001R01.edf and run
+`python examples/eeg_demo.py S001R01.edf`. This is a feasibility
+demonstration only; no statistical or clinical claim is made.
