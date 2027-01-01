@@ -11,6 +11,8 @@ import time
 from dataclasses import dataclass
 
 import numpy as np
+
+_trapezoid = getattr(np, "trapezoid", None) or np.trapz  # NumPy 2.0 rename
 from scipy.integrate import solve_ivp
 from scipy.signal import welch
 
@@ -75,12 +77,12 @@ def band_powers(signal, fs=250):
     """Relative theta/alpha/beta power of one window (Welch)."""
     freqs, psd = welch(signal - np.mean(signal), fs=fs,
                        nperseg=min(len(signal), fs * 2))
-    total = np.trapz(psd[(freqs >= 4) & (freqs <= 30)],
+    total = _trapezoid(psd[(freqs >= 4) & (freqs <= 30)],
                          freqs[(freqs >= 4) & (freqs <= 30)])
     out = {}
     for name, (lo, hi) in BANDS.items():
         m = (freqs >= lo) & (freqs < hi)
-        out[name] = float(np.trapz(psd[m], freqs[m]) / total) if total > 0 else 0.0
+        out[name] = float(_trapezoid(psd[m], freqs[m]) / total) if total > 0 else 0.0
     return out
 
 
