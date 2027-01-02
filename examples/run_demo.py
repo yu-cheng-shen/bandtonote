@@ -40,19 +40,21 @@ summary = {
 (OUT / "results.json").write_text(json.dumps(summary, indent=2))
 print(json.dumps(summary, indent=2))
 
-fig, axes = plt.subplots(3, 1, figsize=(8, 6), sharex=False)
+fig, axes = plt.subplots(3, 1, figsize=(8, 6), sharex=True)
 axes[0].plot(t, signal, lw=0.6)
-axes[0].set_xlabel("Time (s)"); axes[0].set_ylabel("Signal (mV)")
-axes[0].set_title("Simulated Jansen-Rit signal")
+axes[0].set_ylabel("Signal (a.u.)")
+axes[0].set_title("(a) Simulated Jansen\u2013Rit signal", loc="left", fontsize=10)
 starts = [r["start_s"] for r in records]
 for k in ("theta", "alpha", "beta"):
     axes[1].plot(starts, [r[k] for r in records], marker="o", ms=3, label=k)
-axes[1].set_xlabel("Window start (s)"); axes[1].set_ylabel("Relative power")
+axes[1].set_ylabel("Relative power")
+axes[1].set_title("(b) Relative band power per window", loc="left", fontsize=10)
 axes[1].legend()
 for n in notes:
-    axes[2].plot([n.start, n.start + n.duration], [n.pitch, n.pitch], lw=2)
+    axes[2].plot([n.start, n.start + n.duration], [n.pitch, n.pitch], lw=2.5, color="tab:blue", solid_capstyle="butt")
 axes[2].set_xlabel("Time (s)"); axes[2].set_ylabel("MIDI pitch")
-axes[2].set_title("Generated pentatonic notes")
+axes[2].set_title("(c) Generated pentatonic notes", loc="left", fontsize=10)
 fig.tight_layout()
-fig.savefig(OUT / "fig_demo.png", dpi=200)
+axes[2].set_xlim(0, 30)
+fig.savefig(OUT / "fig_demo.png", dpi=300)
 print("Wrote", OUT / "demo.mid", OUT / "fig_demo.png", OUT / "results.json")

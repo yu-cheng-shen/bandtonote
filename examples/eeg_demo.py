@@ -88,20 +88,24 @@ def main():
     fig, axes = plt.subplots(3, 1, figsize=(8, 6), sharex=True)
     t = np.arange(len(signal)) / fs
     axes[0].plot(t, signal, lw=0.5)
-    axes[0].set_ylabel("Pz (uV)")
-    axes[0].set_title("Public EEG segment (PhysioNet EEGMMIDB S001R01)")
+    axes[0].set_ylabel("Pz (\u00b5V)")
+    axes[0].set_title("(a) Public EEG segment (PhysioNet EEGMMIDB S001R01, Pz)", loc="left", fontsize=10)
     starts = [r["start_s"] for r in records]
     for band in ("theta", "alpha", "beta"):
         axes[1].plot(starts, [r[band] for r in records], marker="o",
                      label=band)
-    axes[1].set_ylabel("relative power")
+    axes[1].set_ylabel("Relative power")
+    axes[1].set_title("(b) Relative band power per window", loc="left", fontsize=10)
     axes[1].legend()
-    axes[2].scatter([n.start for n in notes], [n.pitch for n in notes],
-                    s=[n.velocity for n in notes])
+    for n in notes:
+        axes[2].plot([n.start, n.start + n.duration], [n.pitch, n.pitch],
+                     lw=2.5, color="tab:blue", solid_capstyle="butt")
+    axes[2].set_title("(c) Generated pentatonic notes", loc="left", fontsize=10)
     axes[2].set_ylabel("MIDI pitch")
-    axes[2].set_xlabel("time (s)")
+    axes[2].set_xlabel("Time (s)")
+    axes[2].set_xlim(0, 30)
     fig.tight_layout()
-    fig.savefig(OUT / "fig_eeg.png", dpi=200)
+    fig.savefig(OUT / "fig_eeg.png", dpi=300)
     print(json.dumps(summary, indent=2))
 
 
