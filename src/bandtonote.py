@@ -125,8 +125,16 @@ def generate(signal, fs=250, config=None):
 
     Returns (notes, per-window records, latency_ms list)."""
     cfg = config or MappingConfig()
-    notes, records, latencies = [], [], []
+    signal = np.asarray(signal, dtype=float)
+    if signal.ndim != 1:
+        raise ValueError("signal must be a one-dimensional array")
+    if not np.all(np.isfinite(signal)):
+        raise ValueError("signal contains NaN or infinite values")
     win, step = int(cfg.window * fs), int(cfg.hop * fs)
+    if len(signal) < win:
+        raise ValueError(
+            f"signal shorter than one window ({len(signal)} < {win} samples)")
+    notes, records, latencies = [], [], []
     for s in range(0, len(signal) - win + 1, step):
         t0 = time.perf_counter()
         powers = band_powers(signal[s:s + win], fs)
