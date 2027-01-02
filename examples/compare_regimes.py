@@ -22,7 +22,7 @@ OUT = ROOT / "output"
 OUT.mkdir(exist_ok=True)
 
 results = {}
-fig, axes = plt.subplots(2, 1, figsize=(8, 4.5), sharex=True)
+fig, axes = plt.subplots(2, 1, figsize=(8, 4.5), sharex=True, sharey=True)
 for ax, (label, p_mean) in zip(axes, [("A: mixed bands (input mean 90)", 90.0),
                                       ("B: alpha-dominant (input mean 180)", 180.0)]):
     t, signal = simulate_jansen_rit(duration=30.0, fs=250, seed=42, p_mean=p_mean)
@@ -42,11 +42,14 @@ for ax, (label, p_mean) in zip(axes, [("A: mixed bands (input mean 90)", 90.0),
         "latency_ms_mean": round(float(np.mean(latencies)), 2),
     }
     for n in notes:
-        ax.plot([n.start, n.start + n.duration], [n.pitch, n.pitch], lw=2)
+        ax.plot([n.start, n.start + n.duration], [n.pitch, n.pitch], lw=2.5, color="tab:blue", solid_capstyle="butt")
     ax.set_ylabel("MIDI pitch")
     ax.set_title(label, loc="left", fontsize=10)
 axes[1].set_xlabel("Time (s)")
+axes[0].set_ylim(58, 78)
+axes[0].set_yticks([60, 65, 70, 75])
+axes[1].set_xlim(0, 30)
 fig.tight_layout()
-fig.savefig(OUT / "fig_regimes.png", dpi=200)
+fig.savefig(OUT / "fig_regimes.png", dpi=300)
 (OUT / "regimes.json").write_text(json.dumps(results, indent=2))
 print(json.dumps(results, indent=2))
