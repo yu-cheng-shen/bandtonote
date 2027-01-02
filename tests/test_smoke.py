@@ -32,3 +32,18 @@ def test_config():
                                    tempo_min=50, tempo_max=70))
     assert tempo_b < tempo_a
     assert notes_a[0].pitch != notes_b[0].pitch or len(notes_a) == len(notes_b)
+
+
+def test_robustness():
+    import numpy as np
+    import pytest
+    # silent / constant input: defined fallback, no crash
+    notes, records, _ = generate(np.zeros(1000), fs=250)
+    assert notes and records[0]["alpha"] == 0.0
+    # invalid inputs raise informative errors
+    with pytest.raises(ValueError):
+        generate(np.full(1000, np.nan), fs=250)
+    with pytest.raises(ValueError):
+        generate(np.random.randn(100), fs=250)  # shorter than one window
+    with pytest.raises(ValueError):
+        generate(np.zeros((10, 100)), fs=250)  # not 1-D
